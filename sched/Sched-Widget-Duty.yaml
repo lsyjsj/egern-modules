@@ -1,0 +1,36 @@
+name: 我的值班日历
+
+description: 双休＋国家法定假日自动排班，值班日期在设置里填完整日期，值班优先显示
+
+author: iBL3ND（刘书宇定制版）
+
+icon: https://iili.io/nmvgG7R.webp
+
+env_schema:
+
+  DUTY_DATES:
+    name: 值班日期
+    description: 填值班的完整日期，逗号分隔，可跨月一次填完，如：2026-11-17,2026-11-25
+    default_value: '2026-11-01,2026-11-09,2026-11-17,2026-11-25'
+
+  EXTRA_REST:
+    name: 额外休息
+    description: 临时休息日（完整日期，逗号分隔），可不填，如：2026-12-24
+    default_value: ''
+
+  EXTRA_WORK:
+    name: 额外上班
+    description: 临时加班或调休补班日（完整日期，逗号分隔），可不填，如：2026-12-27
+    default_value: ''
+
+scriptings:
+
+- generic:
+    name: duty-sched-widget
+    script_url: https://raw.githubusercontent.com/lsyjsj/egern-modules/main/sched/Sched-Widget-Duty.js
+    timeout: 30
+
+widgets:
+
+- name: 值班日历
+  script_name: duty-sched-widget
